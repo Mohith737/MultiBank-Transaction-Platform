@@ -1,0 +1,36 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/editor
+.idea/
+.vscode/
+*.iml
+
+# Java/Maven/Gradle build output
+**/target/
+**/build/
+out/
+.gradle/
+
+# Logs and temp files
+*.log
+logs/
+tmp/
+*.tmp
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# Local tooling/artifacts
+.tools/
+pr-artifacts/
+*Session.md
+!sessions/
+!sessions/*Session.md

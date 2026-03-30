@@ -3580,7 +3580,7 @@ Implemented. Flow 1 now uses **real Stripe Customer creation** while keeping KYC
 Set env var before running app:
 
 ```bash
-export STRIPE_SECRET_KEY=sk_test_xxx
+export STRIPE_SECRET_KEY=REDACTED
 cd ~/Boot41-java-springboot/MultiBank-Transaction-Platform
 mvn spring-boot:run
 ```
@@ -3591,7 +3591,7 @@ Then `POST /v1/users/register` will create a real Stripe customer and persist re
 
 Set env var before running app:
 
-  export STRIPE_SECRET_KEY=sk_test_xxx
+  export STRIPE_SECRET_KEY=REDACTED
   cd ~/Boot41-java-springboot/MultiBank-Transaction-Platform
   mvn spring-boot:run
  how to get this stripe secret key give step by step process of how should i test this overall by seting it out properly and testing on postman
@@ -3607,11 +3607,11 @@ Set env var before running app:
 
 3. Get secret key
 - Go to **Developers -> API keys** (`https://dashboard.stripe.com/test/apikeys`)
-- Copy **Secret key** (starts with `sk_test_...`).
+- Copy **Secret key** (starts with `REDACTED...`).
 
 4. Set key in terminal
 ```bash
-export STRIPE_SECRET_KEY='sk_test_xxx'
+export STRIPE_SECRET_KEY='REDACTED'
 echo $STRIPE_SECRET_KEY | cut -c1-12
 ```
 
@@ -3754,13 +3754,13 @@ app.stripe.secret-key=${STRIPE_SECRET_KEY:}
 
 Then set env var in terminal before run:
 ```bash
-export STRIPE_SECRET_KEY='sk_test_abc123...'
+export STRIPE_SECRET_KEY='REDACTED...'
 mvn spring-boot:run
 ```
 
 If you still want hardcoded (not recommended), it would look like:
 ```properties
-app.stripe.secret-key=sk_test_abc123...
+app.stripe.secret-key=REDACTED...
 ```
 
 **User (2026-03-02T10:35:08.545Z):**
@@ -3780,7 +3780,7 @@ Why not recommended:
 Better “set once, reuse always” options:
 1. Add to shell profile (`~/.bashrc` / `~/.zshrc`):
 ```bash
-export STRIPE_SECRET_KEY='sk_test_abc123...'
+export STRIPE_SECRET_KEY='REDACTED...'
 ```
 Then:
 ```bash
@@ -3826,7 +3826,7 @@ cd ~/Boot41-java-springboot/MultiBank-Transaction-Platform
 mvn clean
 
 # 3) Ensure Stripe key is set in SAME terminal
-export STRIPE_SECRET_KEY='sk_test_xxx'
+export STRIPE_SECRET_KEY='REDACTED'
 
 # 4) Start app fresh
 mvn spring-boot:run
@@ -3860,7 +3860,7 @@ Use these 3 quick checks.
 1. Run app and watch logs live
 ```bash
 cd ~/Boot41-java-springboot/MultiBank-Transaction-Platform
-export STRIPE_SECRET_KEY='sk_test_xxx'
+export STRIPE_SECRET_KEY='REDACTED'
 mvn spring-boot:run
 ```
 In another terminal:
@@ -4008,7 +4008,7 @@ This generated password is for development use only. Your security configuration
 [INFO] Finished at: 2026-03-02T16:18:55+05:30
 [INFO] ------------------------------------------------------------------------
 think41@think41-Latitude-3440:~/Boot41-java-springboot/MultiBank-Transaction-Platform$ cd ~/Boot41-java-springboot/MultiBank-Transaction-Platform
-export STRIPE_SECRET_KEY='sk_test_REDACTED'
+export STRIPE_SECRET_KEY='REDACTED'
 mvn spring-boot:run
 [INFO] Scanning for projects...
 [INFO] 
@@ -4198,3 +4198,4 @@ PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "SELECT COUNT(*)
 ```
 
 If you want, I can give you a Postman test script that auto-increments `Idempotency-Key` and email each run.
+

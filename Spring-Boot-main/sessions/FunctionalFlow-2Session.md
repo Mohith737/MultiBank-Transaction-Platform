@@ -372,7 +372,7 @@ Use this exact **Postman test flow** for end-to-end Flow 2.
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
 export DB_USERNAME=postgres
 export DB_PASSWORD=postgres
-export STRIPE_SECRET_KEY=sk_test_xxx
+export STRIPE_SECRET_KEY=REDACTED
 export KYC_WEBHOOK_SECRET=dev_kyc_secret
 # 32-byte base64 key (required for encrypted token refs)
 export APP_DATA_ENCRYPTION_KEY=$(openssl rand -base64 32)
@@ -759,10 +759,10 @@ Do this in order:
 ## 1) Confirm key in running shell and restart app
 ```bash
 echo "$STRIPE_SECRET_KEY"
-# must start with sk_test_... (not pk_test_)
+# must start with REDACTED... (not REDACTED)
 
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-export STRIPE_SECRET_KEY=sk_test_xxx
+export STRIPE_SECRET_KEY=REDACTED
 export APP_DATA_ENCRYPTION_KEY=$(openssl rand -base64 32)
 mvn spring-boot:run
 ```
@@ -1209,7 +1209,7 @@ cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
 
 export DB_USERNAME=postgres
 export DB_PASSWORD=postgres
-export STRIPE_SECRET_KEY=sk_test_xxx
+export STRIPE_SECRET_KEY=REDACTED
 export KYC_WEBHOOK_SECRET=dev_kyc_secret
 export APP_DATA_ENCRYPTION_KEY=$(openssl rand -base64 32)
 
@@ -1392,7 +1392,7 @@ Your flow is: Card Linking → Bank Validation → Encrypted Card Storage. In St
 How to do Option 2 cleanly in Postman
 For each test customer, run this once in Stripe's test environment before hitting your API:
 POST https://api.stripe.com/v1/payment_methods
-Authorization: Bearer sk_test_xxx
+Authorization: Bearer REDACTED
 
 type=card
 &card[number]=4242********4242
@@ -1642,7 +1642,7 @@ give me commands how to test it using postman
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
 export DB_USERNAME=postgres
 export DB_PASSWORD=postgres
-export STRIPE_SECRET_KEY=sk_test_xxx
+export STRIPE_SECRET_KEY=REDACTED
 export KYC_WEBHOOK_SECRET=dev_kyc_secret
 export APP_DATA_ENCRYPTION_KEY=$(openssl rand -base64 32)
 mvn spring-boot:run
@@ -1811,7 +1811,7 @@ echo "$STRIPE_SECRET_KEY"
 If empty, set it:
 
 ```bash
-export STRIPE_SECRET_KEY='sk_test_xxx'   # paste your real test secret key
+export STRIPE_SECRET_KEY='REDACTED'   # paste your real test secret key
 ```
 
 Then retry:
@@ -1843,7 +1843,7 @@ If you want, share the next curl response and I’ll tell you exactly what to us
 **User (2026-03-03T08:27:31.722Z):**
 
 think41@think41-Latitude-3440:~/Boot41-java-springboot$ echo "$STRIPE_SECRET_KEY"
-sk_test_***REDACTED***
+REDACTED***REDACTED***
 think41@think41-Latitude-3440:~/Boot41-java-springboot$ curl https://api.stripe.com/v1/payment_methods \
     -u "$STRIPE_SECRET_KEY:" \
     -d type=card \
@@ -1901,3 +1901,4 @@ curl https://api.stripe.com/v1/payment_methods \
 ```
 
 Then use `"bin": "555555"` in your request.
+

@@ -427,7 +427,7 @@ Use this exact sequence.
 1. Start app
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-export STRIPE_SECRET_KEY=sk_test_xxx
+export STRIPE_SECRET_KEY=REDACTED
 mvn spring-boot:run
 ```
 
@@ -2011,3 +2011,4 @@ What I corrected:
 4. Export status contract changed from `downloadUrl` to implemented `downloadPath` + `downloadToken`.
 5. Processing flow/security updated with fail-fast cross-user ownership checks.
 6. Acceptance/tests updated to include ownership-leak and metadata-redaction scenarios.
+

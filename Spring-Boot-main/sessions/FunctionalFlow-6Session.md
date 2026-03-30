@@ -462,7 +462,7 @@ Your app reads:
 
 So run app from the same shell where vars are exported:
 ```bash
-export STRIPE_SECRET_KEY=sk_test_...
+export STRIPE_SECRET_KEY=REDACTED...
 export STRIPE_WEBHOOK_SECRET=whsec_...
 mvn spring-boot:run
 ```
@@ -493,7 +493,7 @@ think41@think41-Latitude-3440:~/Boot41-java-springboot$ printenv STRIPE_SECRET_K
 Do this in order.
 
 1. Get your Stripe test secret key
-- Stripe Dashboard -> **Developers** -> **API keys** -> copy **Secret key** (`sk_test_...`).
+- Stripe Dashboard -> **Developers** -> **API keys** -> copy **Secret key** (`REDACTED...`).
 
 2. Get webhook secret (`whsec_...`)
 Use Stripe CLI (best for local):
@@ -507,7 +507,7 @@ stripe listen --forward-to localhost:8080/v1/webhooks/stripe
 
 3. Export both vars in the terminal where you run Spring Boot
 ```bash
-export STRIPE_SECRET_KEY='sk_test_xxx'
+export STRIPE_SECRET_KEY='REDACTED'
 export STRIPE_WEBHOOK_SECRET='whsec_xxx'
 ```
 
@@ -540,7 +540,7 @@ stripe trigger payment_intent.succeeded
 7. Make it persistent (so you don’t re-export every time)
 Add to `~/.bashrc`:
 ```bash
-echo "export STRIPE_SECRET_KEY='sk_test_xxx'" >> ~/.bashrc
+echo "export STRIPE_SECRET_KEY='REDACTED'" >> ~/.bashrc
 echo "export STRIPE_WEBHOOK_SECRET='whsec_xxx'" >> ~/.bashrc
 source ~/.bashrc
 ```
@@ -566,7 +566,7 @@ Best practice for this project:
 If you want file-based local convenience, use a non-committed override file:
 1. Create `application-local.properties` (gitignored) with:
 ```properties
-app.stripe.secret-key=sk_test_xxx
+app.stripe.secret-key=REDACTED
 app.stripe.webhook-secret=whsec_xxx
 ```
 2. Run with local profile:
@@ -606,7 +606,7 @@ export STRIPE_WEBHOOK_SECRET='whsec_xxx'
 ```
 5. Also set secret API key:
 ```bash
-export STRIPE_SECRET_KEY='sk_test_xxx'
+export STRIPE_SECRET_KEY='REDACTED'
 ```
 6. Verify both are set:
 ```bash
@@ -665,7 +665,7 @@ https://<id>.ngrok-free.app/v1/webhooks/stripe
 6. Create endpoint, open it, click **Reveal signing secret** (this is `whsec_...`).
 7. Export env vars:
 ```bash
-export STRIPE_SECRET_KEY='sk_test_...'
+export STRIPE_SECRET_KEY='REDACTED...'
 export STRIPE_WEBHOOK_SECRET='whsec_...'
 ```
 8. Verify:
@@ -727,7 +727,7 @@ After creation:
 
 Then in terminal:
 ```bash
-export STRIPE_SECRET_KEY='sk_test_...'
+export STRIPE_SECRET_KEY='REDACTED...'
 export STRIPE_WEBHOOK_SECRET='whsec_...'
 printenv STRIPE_SECRET_KEY | wc -c
 printenv STRIPE_WEBHOOK_SECRET | wc -c
@@ -953,7 +953,7 @@ stripe listen --forward-to localhost:8080/v1/webhooks/stripe
 ```
 2. Copy its `whsec_...` and ensure app started with:
 ```bash
-export STRIPE_SECRET_KEY='sk_test_...'
+export STRIPE_SECRET_KEY='REDACTED...'
 export STRIPE_WEBHOOK_SECRET='whsec_...'
 mvn spring-boot:run
 ```
@@ -1438,7 +1438,7 @@ Key — dispute-submit:dispute-submit-002
 User agent
 Stripe/v1 JavaBindings/28.4.0
 API key
-sk_test_...QulIiY
+REDACTED...QulIiY
 Error insight
 No such file_upload: 'No refund after 7 days'
 Was this useful?
@@ -1545,7 +1545,7 @@ Key — dispute-submit:dispute-submit-003
 User agent
 Stripe/v1 JavaBindings/28.4.0
 API key
-sk_test_...QulIiY
+REDACTED...QulIiY
 Error insight
 No such file_upload: 'Customer contacted support on 2026-03-01'
 Was this useful?
@@ -1641,7 +1641,7 @@ stripe listen --forward-to localhost:8080/v1/webhooks/stripe
 
 2. In a new terminal, set env + run app
 ```bash
-export STRIPE_SECRET_KEY='sk_test_...'
+export STRIPE_SECRET_KEY='REDACTED...'
 export STRIPE_WEBHOOK_SECRET='whsec_...'
 cd ~/Boot41-java-springboot/MultiBank-Transaction-Platform
 mvn spring-boot:run
@@ -1841,7 +1841,7 @@ stripe listen --forward-to localhost:8080/v1/webhooks/stripe
 - Copy `whsec_...` from output.
 - In another terminal:
 ```bash
-export STRIPE_SECRET_KEY='sk_test_...'
+export STRIPE_SECRET_KEY='REDACTED...'
 export STRIPE_WEBHOOK_SECRET='whsec_...'
 cd ~/Boot41-java-springboot/MultiBank-Transaction-Platform
 mvn spring-boot:run
@@ -1873,3 +1873,4 @@ But only while:
 
 So terminal loss alone is fine with `tmux`.  
 If machine reboots or process dies, forwarding stops and you must restart it.
+

@@ -756,7 +756,7 @@ Open: `http://localhost:8080/swagger-ui.html`
 
 ## 2) Terminal: set env + create Stripe PaymentMethod
 ```bash
-export STRIPE_SECRET_KEY='sk_test_xxx'
+export STRIPE_SECRET_KEY='REDACTED'
 export STRIPE_WEBHOOK_SECRET='whsec_ROTATED_REDACTED'
 ```
 
@@ -1357,7 +1357,7 @@ now again give me commands to test a functional flow 7 uisng swagger
 1. Start app with Stripe CLI webhook secret (use the secret from step 2):
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-export STRIPE_SECRET_KEY='sk_test_xxx'
+export STRIPE_SECRET_KEY='REDACTED'
 export STRIPE_WEBHOOK_SECRET='whsec_from_stripe_listen'
 mvn spring-boot:run
 ```
@@ -1781,7 +1781,7 @@ Because `stripe trigger payment_intent.succeeded` may not include your transacti
 
 In terminal C:
 ```bash
-export STRIPE_SECRET_KEY='sk_test_xxx'
+export STRIPE_SECRET_KEY='REDACTED'
 export TX_ID='<transactionId_from_step_3>'
 
 curl https://api.stripe.com/v1/payment_intents \
@@ -1871,3 +1871,4 @@ Expect reduced points (about `201` if no concurrent changes).
 Expect both `EARN` and `REDEEM` entries.
 
 If you share ledger and redeem responses, I’ll confirm full Flow 7 pass.
+

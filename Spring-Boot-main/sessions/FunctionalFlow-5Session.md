@@ -440,7 +440,7 @@ pkill -f "spring-boot:run|CardPlatformApplication|java.*MultiBank-Transaction-Pl
 2. Start fresh with Stripe key (and optional DB creds):
 
 ```bash
-export STRIPE_SECRET_KEY="sk_test_your_key_here"
+export STRIPE_SECRET_KEY="REDACTED"
 export DB_USERNAME="postgres"
 export DB_PASSWORD="postgres"
 mvn clean spring-boot:run
@@ -449,7 +449,7 @@ mvn clean spring-boot:run
 If you want it in one line without exporting globally:
 
 ```bash
-STRIPE_SECRET_KEY="sk_test_your_key_here" DB_USERNAME=postgres DB_PASSWORD=postgres mvn clean spring-boot:run
+STRIPE_SECRET_KEY="REDACTED" DB_USERNAME=postgres DB_PASSWORD=postgres mvn clean spring-boot:run
 ```
 
 Then open:
@@ -528,7 +528,7 @@ Use this exact sequence for `saurav@example.com`.
 1. Start app:
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-STRIPE_SECRET_KEY="sk_test_your_key" mvn spring-boot:run
+STRIPE_SECRET_KEY="REDACTED" mvn spring-boot:run
 ```
 
 2. Open Swagger:
@@ -608,7 +608,7 @@ Use these **Swagger test commands/inputs**:
 1. Start app
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-STRIPE_SECRET_KEY="sk_test_your_key" mvn spring-boot:run
+STRIPE_SECRET_KEY="REDACTED" mvn spring-boot:run
 ```
 
 2. Open Swagger  
@@ -749,7 +749,7 @@ What to do now:
 1. Restart app (important):
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-STRIPE_SECRET_KEY="sk_test_your_key" mvn spring-boot:run
+STRIPE_SECRET_KEY="REDACTED" mvn spring-boot:run
 ```
 
 2. Retry your same Swagger request with a **new** idempotency key (example: `saurav-lim-104`).
@@ -821,7 +821,7 @@ export REDIS_PORT=6379
 5. Restart Spring Boot after Redis is up
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-STRIPE_SECRET_KEY="sk_test_your_key" mvn spring-boot:run
+STRIPE_SECRET_KEY="REDACTED" mvn spring-boot:run
 ```
 
 If you want strict safety (current default), keep:
@@ -859,7 +859,7 @@ Then restart your Spring app so Flow 5 uses Redis:
 
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-STRIPE_SECRET_KEY="sk_test_your_key" mvn spring-boot:run
+STRIPE_SECRET_KEY="REDACTED" mvn spring-boot:run
 ```
 
 If `redis-server` package is unavailable on your distro, use:
@@ -961,7 +961,7 @@ Use this exact Flow 5 test sequence for existing user **`saurav@example.com`**:
 ### 1) Start app
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-STRIPE_SECRET_KEY="sk_test_your_key" mvn spring-boot:run
+STRIPE_SECRET_KEY="REDACTED" mvn spring-boot:run
 ```
 
 ### 2) Open Swagger
@@ -1490,3 +1490,4 @@ Flow 5 summary (implemented):
 
 8. Result
 - Spend limits are enforced deterministically with Redis counters before any Stripe authorization call, with clear blocked outcomes and auditable events.
+

@@ -469,7 +469,7 @@ give me step by step commands to test it using postman
 1. Start backend:
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-export STRIPE_SECRET_KEY=sk_test_xxx
+export STRIPE_SECRET_KEY=REDACTED
 mvn spring-boot:run
 ```
 
@@ -860,7 +860,7 @@ Use this exact checklist to test all 3 flows end-to-end.
 **1) Start app**
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-export STRIPE_SECRET_KEY=sk_test_xxx
+export STRIPE_SECRET_KEY=REDACTED
 mvn spring-boot:run
 ```
 
@@ -1065,7 +1065,7 @@ Use this in Flow 2 directly:
 1. Run app:
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-export STRIPE_SECRET_KEY=sk_test_xxx
+export STRIPE_SECRET_KEY=REDACTED
 mvn spring-boot:run
 ```
 
@@ -1180,7 +1180,7 @@ Original request — req_VFNHaZZOn1Bpmm
 User agent
 Stripe/v1 JavaBindings/28.4.0
 API key
-sk_test_...QY
+REDACTED...QY
 Error insight
 Keys for idempotent requests can only be used with the same parameters they were first used with. Try using a key other than 'tx-init:tx-allow-301' if you meant to execute a different request.
 Was this useful?
@@ -1258,7 +1258,7 @@ Key — tx-init:tx-allow-301
 User agent
 Stripe/v1 JavaBindings/28.4.0
 API key
-sk_test_...QulIiY
+REDACTED...QulIiY
 Response body
 {
 "id": 
@@ -1510,7 +1510,7 @@ Key — tx-init:tx-allow-301
 User agent
 Stripe/v1 JavaBindings/28.4.0
 API key
-sk_test_...QulIiY
+REDACTED...QulIiY
 Response body
 {
 "id": 
@@ -1763,7 +1763,7 @@ give all details steps how to create new stripe payment method id everything
 
 1. Export your Stripe key in terminal:
 ```bash
-export STRIPE_SECRET_KEY=sk_test_xxx
+export STRIPE_SECRET_KEY=REDACTED
 ```
 
 2. Create a **new token-based** PaymentMethod (no raw card number):
@@ -1909,7 +1909,7 @@ Open: `http://localhost:8080/swagger-ui.html`
 ### 0) Start app
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-export STRIPE_SECRET_KEY=sk_test_xxx
+export STRIPE_SECRET_KEY=REDACTED
 mvn spring-boot:run
 ```
 
@@ -2245,7 +2245,7 @@ Key — tx-init:tx-allow-401
 User agent
 Stripe/v1 JavaBindings/28.4.0
 API key
-sk_test_...QulIiY
+REDACTED...QulIiY
 Response body
 {
 "id": 
@@ -2706,7 +2706,7 @@ Implemented the fix and did **not** commit/push anything.
 ### 1) Restart app with latest code
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-export STRIPE_SECRET_KEY=sk_test_xxx
+export STRIPE_SECRET_KEY=REDACTED
 mvn spring-boot:run
 ```
 
@@ -2889,3 +2889,4 @@ Pushed successfully.
 - Branch: `MultiBank-Transaction-Platform`
 - Remote: `origin`
 - Update: `511e866..bd6e875`
+

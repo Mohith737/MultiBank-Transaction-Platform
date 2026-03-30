@@ -206,7 +206,7 @@ http://localhost:8080/api/v1/auth
 {
   "username": "alice",
   "email": "alice@example.com",
-  "password": "mypassword123"
+  "password": "see .env file"
 }
 ```
 
@@ -231,7 +231,7 @@ http://localhost:8080/api/v1/auth
   "success": false,
   "message": "Validation failed",
   "data": {
-    "password": "Password must be at least 8 characters",
+    "password": "see .env file",
     "email": "Invalid email format"
   }
 }
@@ -357,7 +357,7 @@ Edit `.env` and fill in your PostgreSQL credentials:
 
 ```env
 DB_USERNAME=postgres
-DB_PASSWORD=your_actual_password
+DB_PASSWORD=see .env file
 ```
 
 Export them before running (or use a tool like `direnv`):
@@ -445,3 +445,5 @@ HTTP Basic Authentication is a standard protocol defined in [RFC 7617](https://d
 | Session fixation | Sessions are stateless (`STATELESS` policy) — no server-side session is created |
 | CSRF | Disabled — not relevant for stateless REST APIs with no browser cookies |
 | Duplicate accounts | Checked before insert — returns `409` rather than leaking existence via timing |
+
+

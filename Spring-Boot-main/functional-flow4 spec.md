@@ -162,7 +162,7 @@ Success (`200 OK`):
   "format": "CSV",
   "fileName": "statement_2026-02.csv",
   "downloadPath": "/v1/user/transactions/statements/exports/{exportId}/download",
-  "downloadToken": "short_lived_token",
+  "downloadToken": "see .env file",
   "expiresAt": "2026-03-05T06:35:00Z"
 }
 ```
@@ -223,3 +223,5 @@ Suggested `cp_statement_exports` fields:
 - Export request idempotency behavior
 - Export lifecycle worker transitions + failure retry path
 - Download authorization and expiry handling
+
+

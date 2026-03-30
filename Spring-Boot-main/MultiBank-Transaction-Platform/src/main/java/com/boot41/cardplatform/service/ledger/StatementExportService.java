@@ -140,7 +140,7 @@ public class StatementExportService {
         if (export.getStatus() == StatementExportStatus.COMPLETED && export.getFileUri() != null) {
             DownloadToken issued = issueDownloadToken(export);
             downloadPath = "/v1/user/transactions/statements/exports/" + export.getId() + "/download";
-            downloadToken = issued.rawToken();
+            downloadToken=see .env file
         }
 
         return new StatementExportStatusResponse(
@@ -463,3 +463,5 @@ public class StatementExportService {
     private record DownloadToken(String rawToken) {
     }
 }
+
+

@@ -71,7 +71,7 @@ Request body:
   "fullName": "Jane Doe",
   "email": "jane@example.com",
   "phone": "+15551234567",
-  "password": "StrongPass#123",
+  "password": "see .env file",
   "dateOfBirth": "1996-08-11",
   "countryCode": "US",
   "address": {
@@ -172,3 +172,5 @@ Error codes:
 ## 13. Mocking Assumption (Current Milestone)
 - KYC provider remains asynchronous but always returns approved (`APPROVED/true`).
 - `REJECTED` and `REVIEW` paths remain reserved for later real-provider integration.
+
+

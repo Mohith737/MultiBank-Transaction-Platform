@@ -427,7 +427,7 @@ Use this exact sequence.
 1. Start app
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-export STRIPE_SECRET_KEY=REDACTED
+export STRIPE_SECRET_KEY=see .env file
 mvn spring-boot:run
 ```
 
@@ -453,7 +453,7 @@ Body:
   "fullName": "Jane Ledger",
   "email": "jane.ledger@example.com",
   "phone": "+15551234567",
-  "password": "StrongPass#123",
+  "password": "see .env file",
   "dateOfBirth": "1996-08-11",
   "countryCode": "US",
   "address": {
@@ -472,7 +472,7 @@ Body:
 ```json
 {
   "email": "jane.ledger@example.com",
-  "password": "StrongPass#123"
+  "password": "see .env file"
 }
 ```
 Copy `accessToken`.
@@ -750,7 +750,7 @@ curl -X GET 'http://localhost:8080/v1/user/transactions/history?...' -H 'accept:
 Equivalent curl:
 
 ```bash
-TOKEN='<access_token_from_login>'
+TOKEN=see .env file
 curl -X GET \
   'http://localhost:8080/v1/user/transactions/history?page=0&size=20&currency=USD&q=Acme&includeStripeMetadata=true' \
   -H "Authorization: Bearer $TOKEN" \
@@ -1280,7 +1280,7 @@ Most likely causes:
 Use this exact check (outside Swagger):
 
 ```bash
-TOKEN='<accessToken from /v1/auth/login>'
+TOKEN=see .env file
 curl -i http://localhost:8080/v1/auth/me \
   -H "Authorization: Bearer $TOKEN" \
   -H "accept: application/json"
@@ -1325,7 +1325,7 @@ Your command is using a literal placeholder, not a real token.
 You set:
 
 ```bash
-TOKEN='<accessToken from /v1/auth/login>''
+TOKEN=see .env file
 ```
 
 Problems:
@@ -1339,11 +1339,11 @@ LOGIN_RESP=$(curl -s -X POST http://localhost:8080/v1/auth/login \
   -H "Content-Type: application/json" \
   -d '{
     "email":"jane.ledger@example.com",
-    "password":"StrongPass#123"
+    "password": "see .env file"
   }')
 
 echo "$LOGIN_RESP"
-TOKEN=$(echo "$LOGIN_RESP" | jq -r '.accessToken')
+TOKEN=see .env file
 echo "$TOKEN" | cut -c1-30
 ```
 
@@ -1358,7 +1358,7 @@ curl -i http://localhost:8080/v1/auth/me \
 If `jq` is not installed, copy the `accessToken` manually from login response and do:
 
 ```bash
-TOKEN='eyJ...real_access_token_here...'
+TOKEN=see .env file
 ```
 
 **User (2026-03-03T21:40:34.554Z):**
@@ -1382,13 +1382,13 @@ curl -s -X POST http://localhost:8080/v1/auth/login \
   -H "Content-Type: application/json" \
   -d '{
     "email":"jane.ledger@example.com",
-    "password":"StrongPass#123"
+    "password": "see .env file"
   }'
 ```
 
 ```bash
 # 2) Copy accessToken from above response and set it here
-TOKEN='PASTE_REAL_ACCESS_TOKEN_HERE'
+TOKEN=see .env file
 ```
 
 ```bash
@@ -1432,7 +1432,7 @@ Run these exact commands.
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
 
 # open psql
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db
+PGPASSWORD=see .env file
 ```
 
 Inside `psql`, run:
@@ -1790,7 +1790,7 @@ mvn spring-boot:run
 ```json
 {
   "email": "saurav@example.com",
-  "password": "StrongPass#123"
+  "password": "see .env file"
 }
 ```
 Copy `accessToken`.
@@ -1812,7 +1812,7 @@ Execute and copy all `transactionId` values from response.
 
 6. Verify ownership in DB (terminal, using those IDs)
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db
+PGPASSWORD=see .env file
 ```
 
 7. In `psql`, run (replace IDs with what Swagger returned):
@@ -2011,4 +2011,6 @@ What I corrected:
 4. Export status contract changed from `downloadUrl` to implemented `downloadPath` + `downloadToken`.
 5. Processing flow/security updated with fail-fast cross-user ownership checks.
 6. Acceptance/tests updated to include ownership-leak and metadata-redaction scenarios.
+
+
 

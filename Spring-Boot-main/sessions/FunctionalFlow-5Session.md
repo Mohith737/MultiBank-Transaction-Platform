@@ -440,16 +440,16 @@ pkill -f "spring-boot:run|CardPlatformApplication|java.*MultiBank-Transaction-Pl
 2. Start fresh with Stripe key (and optional DB creds):
 
 ```bash
-export STRIPE_SECRET_KEY="REDACTED"
+export STRIPE_SECRET_KEY=see .env file
 export DB_USERNAME="postgres"
-export DB_PASSWORD="postgres"
+export DB_PASSWORD=see .env file
 mvn clean spring-boot:run
 ```
 
 If you want it in one line without exporting globally:
 
 ```bash
-STRIPE_SECRET_KEY="REDACTED" DB_USERNAME=postgres DB_PASSWORD=postgres mvn clean spring-boot:run
+STRIPE_SECRET_KEY=see .env file
 ```
 
 Then open:
@@ -528,7 +528,7 @@ Use this exact sequence for `saurav@example.com`.
 1. Start app:
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-STRIPE_SECRET_KEY="REDACTED" mvn spring-boot:run
+STRIPE_SECRET_KEY=see .env file
 ```
 
 2. Open Swagger:
@@ -540,7 +540,7 @@ http://localhost:8080/swagger-ui.html
 ```json
 {
   "email": "saurav@example.com",
-  "password": "YOUR_PASSWORD"
+  "password": "see .env file"
 }
 ```
 Copy `accessToken`, click **Authorize**, paste:
@@ -608,7 +608,7 @@ Use these **Swagger test commands/inputs**:
 1. Start app
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-STRIPE_SECRET_KEY="REDACTED" mvn spring-boot:run
+STRIPE_SECRET_KEY=see .env file
 ```
 
 2. Open Swagger  
@@ -655,7 +655,7 @@ Expected: `422`, status `LIMIT_BLOCKED`.
 
 8. Verify idempotency records from terminal
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "
+PGPASSWORD=see .env file
 SELECT scope,idempotency_key,response_code,created_at
 FROM cp_idempotency_records
 WHERE scope IN (
@@ -749,7 +749,7 @@ What to do now:
 1. Restart app (important):
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-STRIPE_SECRET_KEY="REDACTED" mvn spring-boot:run
+STRIPE_SECRET_KEY=see .env file
 ```
 
 2. Retry your same Swagger request with a **new** idempotency key (example: `saurav-lim-104`).
@@ -821,7 +821,7 @@ export REDIS_PORT=6379
 5. Restart Spring Boot after Redis is up
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-STRIPE_SECRET_KEY="REDACTED" mvn spring-boot:run
+STRIPE_SECRET_KEY=see .env file
 ```
 
 If you want strict safety (current default), keep:
@@ -859,7 +859,7 @@ Then restart your Spring app so Flow 5 uses Redis:
 
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-STRIPE_SECRET_KEY="REDACTED" mvn spring-boot:run
+STRIPE_SECRET_KEY=see .env file
 ```
 
 If `redis-server` package is unavailable on your distro, use:
@@ -961,7 +961,7 @@ Use this exact Flow 5 test sequence for existing user **`saurav@example.com`**:
 ### 1) Start app
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-STRIPE_SECRET_KEY="REDACTED" mvn spring-boot:run
+STRIPE_SECRET_KEY=see .env file
 ```
 
 ### 2) Open Swagger
@@ -972,7 +972,7 @@ STRIPE_SECRET_KEY="REDACTED" mvn spring-boot:run
 ```json
 {
   "email": "saurav@example.com",
-  "password": "YOUR_PASSWORD"
+  "password": "see .env file"
 }
 ```
 Copy `accessToken` -> Swagger **Authorize** -> `Bearer <token>`.
@@ -1028,7 +1028,7 @@ Expected third call: `422`, reason `daily_limit_exceeded`.
 
 ### 9) DB check (optional)
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "
+PGPASSWORD=see .env file
 SELECT scope,idempotency_key,response_code,created_at
 FROM cp_idempotency_records
 WHERE scope IN (
@@ -1490,4 +1490,6 @@ Flow 5 summary (implemented):
 
 8. Result
 - Spend limits are enforced deterministically with Redis counters before any Stripe authorization call, with clear blocked outcomes and auditable events.
+
+
 

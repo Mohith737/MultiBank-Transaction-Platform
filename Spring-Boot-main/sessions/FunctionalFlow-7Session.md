@@ -426,7 +426,7 @@ Body:
   "fullName": "Jane Doe",
   "email": "jane+flow7@example.com",
   "phone": "+15551234567",
-  "password": "StrongPass#123",
+  "password": "see .env file",
   "dateOfBirth": "1996-08-11",
   "countryCode": "US",
   "address": {
@@ -448,7 +448,7 @@ Then login (next step). If login says not ACTIVE, wait a bit and retry.
 ```json
 {
   "email": "jane+flow7@example.com",
-  "password": "StrongPass#123"
+  "password": "see .env file"
 }
 ```
 Expect: `200`, copy `accessToken`.
@@ -756,8 +756,8 @@ Open: `http://localhost:8080/swagger-ui.html`
 
 ## 2) Terminal: set env + create Stripe PaymentMethod
 ```bash
-export STRIPE_SECRET_KEY='REDACTED'
-export STRIPE_WEBHOOK_SECRET='whsec_ROTATED_REDACTED'
+export STRIPE_SECRET_KEY=see .env file
+export STRIPE_WEBHOOK_SECRET=see .env file
 ```
 
 ```bash
@@ -776,7 +776,7 @@ Header: `Idempotency-Key: reg-flow7-001`
   "fullName": "Jane Flow7",
   "email": "jane.flow7@example.com",
   "phone": "+15551234567",
-  "password": "StrongPass#123",
+  "password": "see .env file",
   "dateOfBirth": "1996-08-11",
   "countryCode": "US",
   "address": {
@@ -794,7 +794,7 @@ Header: `Idempotency-Key: reg-flow7-001`
 ```json
 {
   "email": "jane.flow7@example.com",
-  "password": "StrongPass#123"
+  "password": "see .env file"
 }
 ```
 Copy `accessToken`.
@@ -1357,8 +1357,8 @@ now again give me commands to test a functional flow 7 uisng swagger
 1. Start app with Stripe CLI webhook secret (use the secret from step 2):
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-export STRIPE_SECRET_KEY='REDACTED'
-export STRIPE_WEBHOOK_SECRET='whsec_from_stripe_listen'
+export STRIPE_SECRET_KEY=see .env file
+export STRIPE_WEBHOOK_SECRET=see .env file
 mvn spring-boot:run
 ```
 
@@ -1390,7 +1390,7 @@ Header: `Idempotency-Key: reg-flow7-101`
   "fullName": "Jane Flow7",
   "email": "jane.flow7.101@example.com",
   "phone": "+15551230001",
-  "password": "StrongPass#123",
+  "password": "see .env file",
   "dateOfBirth": "1996-08-11",
   "countryCode": "US",
   "address": {
@@ -1407,7 +1407,7 @@ Header: `Idempotency-Key: reg-flow7-101`
 ```json
 {
   "email": "jane.flow7.101@example.com",
-  "password": "StrongPass#123"
+  "password": "see .env file"
 }
 ```
 Copy `accessToken`.
@@ -1547,7 +1547,7 @@ what i have done is i have made a payment for shubham by login in its credential
     "reason": "linked_card_partner_active"
   },
   "stripePaymentIntentId": "pi_3T7NAFKE4mb9Q6K40gOJZXOm",
-  "clientSecret": "pi_3T7NAFKE4mb9Q6K40gOJZXOm_secret_REDACTED",
+  "clientSecret": "see .env file",
   "reason": null
 }
 now how to check for flow 7 after this
@@ -1656,7 +1656,7 @@ What to do now:
 1. Keep `stripe listen` running.
 2. Confirm app is started with the same webhook secret shown by Stripe CLI:
 ```bash
-export STRIPE_WEBHOOK_SECRET='whsec_ROTATED_REDACTED'
+export STRIPE_WEBHOOK_SECRET=see .env file
 mvn spring-boot:run
 ```
 3. Re-test once. If `payment_intent.succeeded` is still `400`, it’s a code fix required (deserialization mismatch for Stripe event object).
@@ -1750,7 +1750,7 @@ Copy the `whsec_...` shown.
 In terminal B (app terminal), restart app with that exact secret:
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-export STRIPE_WEBHOOK_SECRET='whsec_from_terminal_A'
+export STRIPE_WEBHOOK_SECRET=see .env file
 mvn spring-boot:run
 ```
 
@@ -1781,7 +1781,7 @@ Because `stripe trigger payment_intent.succeeded` may not include your transacti
 
 In terminal C:
 ```bash
-export STRIPE_SECRET_KEY='REDACTED'
+export STRIPE_SECRET_KEY=see .env file
 export TX_ID='<transactionId_from_step_3>'
 
 curl https://api.stripe.com/v1/payment_intents \
@@ -1871,4 +1871,6 @@ Expect reduced points (about `201` if no concurrent changes).
 Expect both `EARN` and `REDEEM` entries.
 
 If you share ledger and redeem responses, I’ll confirm full Flow 7 pass.
+
+
 

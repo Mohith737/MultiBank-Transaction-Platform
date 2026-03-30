@@ -469,7 +469,7 @@ give me step by step commands to test it using postman
 1. Start backend:
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-export STRIPE_SECRET_KEY=REDACTED
+export STRIPE_SECRET_KEY=see .env file
 mvn spring-boot:run
 ```
 
@@ -483,7 +483,7 @@ Body:
   "fullName": "Jane Doe",
   "email": "jane.flow3@example.com",
   "phone": "+15550001111",
-  "password": "StrongPass#123",
+  "password": "see .env file",
   "dateOfBirth": "1996-08-11",
   "countryCode": "US"
 }
@@ -497,7 +497,7 @@ Body:
 ```json
 {
   "email": "jane.flow3@example.com",
-  "password": "StrongPass#123"
+  "password": "see .env file"
 }
 ```
 Copy `accessToken`.
@@ -860,7 +860,7 @@ Use this exact checklist to test all 3 flows end-to-end.
 **1) Start app**
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-export STRIPE_SECRET_KEY=REDACTED
+export STRIPE_SECRET_KEY=see .env file
 mvn spring-boot:run
 ```
 
@@ -895,7 +895,7 @@ Body:
   "fullName": "Jane Doe",
   "email": "jane.flow@test.com",
   "phone": "+15550001111",
-  "password": "StrongPass#123",
+  "password": "see .env file",
   "dateOfBirth": "1996-08-11",
   "countryCode": "US",
   "address": {
@@ -916,7 +916,7 @@ Body:
 ```json
 {
   "email": "jane.flow@test.com",
-  "password": "StrongPass#123"
+  "password": "see .env file"
 }
 ```
 Copy `accessToken`.
@@ -1065,7 +1065,7 @@ Use this in Flow 2 directly:
 1. Run app:
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-export STRIPE_SECRET_KEY=REDACTED
+export STRIPE_SECRET_KEY=see .env file
 mvn spring-boot:run
 ```
 
@@ -1670,7 +1670,7 @@ Use this fresh set in Swagger:
 ```json
 {
   "email": "jane.flow@test.com",
-  "password": "StrongPass#123"
+  "password": "see .env file"
 }
 ```
 Copy access token, click **Authorize**: `Bearer <token>`.
@@ -1763,7 +1763,7 @@ give all details steps how to create new stripe payment method id everything
 
 1. Export your Stripe key in terminal:
 ```bash
-export STRIPE_SECRET_KEY=REDACTED
+export STRIPE_SECRET_KEY=see .env file
 ```
 
 2. Create a **new token-based** PaymentMethod (no raw card number):
@@ -1909,7 +1909,7 @@ Open: `http://localhost:8080/swagger-ui.html`
 ### 0) Start app
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-export STRIPE_SECRET_KEY=REDACTED
+export STRIPE_SECRET_KEY=see .env file
 mvn spring-boot:run
 ```
 
@@ -1924,7 +1924,7 @@ Body:
   "fullName": "Jane Doe",
   "email": "jane.flow401@example.com",
   "phone": "+15550004401",
-  "password": "StrongPass#123",
+  "password": "see .env file",
   "dateOfBirth": "1996-08-11",
   "countryCode": "US",
   "address": {
@@ -1945,7 +1945,7 @@ Body:
 ```json
 {
   "email": "jane.flow401@example.com",
-  "password": "StrongPass#123"
+  "password": "see .env file"
 }
 ```
 Copy `accessToken`.
@@ -2706,7 +2706,7 @@ Implemented the fix and did **not** commit/push anything.
 ### 1) Restart app with latest code
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-export STRIPE_SECRET_KEY=REDACTED
+export STRIPE_SECRET_KEY=see .env file
 mvn spring-boot:run
 ```
 
@@ -2730,7 +2730,7 @@ Header: `Idempotency-Key: reg-501`
   "fullName": "Jane Doe",
   "email": "jane.flow501@example.com",
   "phone": "+1555000501",
-  "password": "StrongPass#123",
+  "password": "see .env file",
   "dateOfBirth": "1996-08-11",
   "countryCode": "US",
   "address": {
@@ -2748,7 +2748,7 @@ Wait 1–2 seconds for async mock KYC.
 ```json
 {
   "email": "jane.flow501@example.com",
-  "password": "StrongPass#123"
+  "password": "see .env file"
 }
 ```
 Copy `accessToken`, click **Authorize** and set:
@@ -2822,10 +2822,10 @@ Expected: `422`, `BLOCKED`.
 
 ### 9) DB verification command (optional)
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c \
+PGPASSWORD=see .env file
 "select id,status,stripe_payment_intent_id,created_at from cp_transactions order by created_at desc limit 5;"
 
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c \
+PGPASSWORD=see .env file
 "select transaction_id,attempt_no,stripe_status,decision_snapshot,created_at from cp_transaction_attempts order by created_at desc limit 5;"
 ```
 
@@ -2889,4 +2889,6 @@ Pushed successfully.
 - Branch: `MultiBank-Transaction-Platform`
 - Remote: `origin`
 - Update: `511e866..bd6e875`
+
+
 

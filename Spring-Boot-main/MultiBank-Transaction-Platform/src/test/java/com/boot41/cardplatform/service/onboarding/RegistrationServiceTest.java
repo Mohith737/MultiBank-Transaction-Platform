@@ -63,7 +63,7 @@ class RegistrationServiceTest {
 
     @BeforeEach
     void setUp() {
-        passwordEncoder = new BCryptPasswordEncoder();
+        passwordEncoder=see .env file
         ObjectMapper objectMapper = new ObjectMapper()
                 .registerModule(new JavaTimeModule())
                 .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
@@ -114,3 +114,5 @@ class RegistrationServiceTest {
         assertEquals("Registration accepted. KYC verification in progress.", response.message());
     }
 }
+
+

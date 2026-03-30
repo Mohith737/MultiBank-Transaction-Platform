@@ -1404,7 +1404,7 @@ curl -i -X POST http://localhost:8080/v1/users/register \
     "fullName": "Jane Doe",
     "email": "jane1@example.com",
     "phone": "+15551234567",
-    "password": "StrongPass#123",
+    "password": "see .env file",
     "dateOfBirth": "1996-08-11",
     "countryCode": "US",
     "address": {
@@ -1425,7 +1425,7 @@ Expected: `202 Accepted`, `status=PENDING_KYC`, `kycStatus=PENDING`.
 Wait 2–3 seconds, then:
 
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c \
+PGPASSWORD=see .env file
 "select id,email,status,stripe_customer_id,created_at from cp_users order by created_at desc limit 5;"
 ```
 
@@ -1434,7 +1434,7 @@ Expected: user status becomes `ACTIVE`.
 Also check KYC case:
 
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c \
+PGPASSWORD=see .env file
 "select id,user_id,provider_ref_id,status,submitted_at,resolved_at from cp_kyc_cases order by created_at desc limit 5;"
 ```
 
@@ -1454,7 +1454,7 @@ curl -i -X POST http://localhost:8080/v1/users/register \
     "fullName": "Jane Doe",
     "email": "jane1@example.com",
     "phone": "+15551234567",
-    "password": "StrongPass#123",
+    "password": "see .env file",
     "dateOfBirth": "1996-08-11",
     "countryCode": "US",
     "address": {
@@ -1476,7 +1476,7 @@ curl -i -X POST http://localhost:8080/v1/users/register \
     "fullName": "Jane Changed",
     "email": "jane2@example.com",
     "phone": "+15551230000",
-    "password": "StrongPass#123",
+    "password": "see .env file",
     "dateOfBirth": "1996-08-11",
     "countryCode": "US",
     "address": {
@@ -1497,7 +1497,7 @@ Expected: `409`.
 First fetch latest `user_id` + `provider_ref_id`:
 
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c \
+PGPASSWORD=see .env file
 "select k.user_id,k.provider_ref_id from cp_kyc_cases k order by k.created_at desc limit 1;"
 ```
 
@@ -1590,7 +1590,7 @@ curl -X POST 'http://localhost:8080/v1/users/register' \
   "fullName": "Jane Doe",
   "email": "jane1@example.com",
   "phone": "+15551234567",
-  "password": "StrongPass#123",
+  "password": "see .env file",
   "dateOfBirth": "1996-08-11",
   "countryCode": "US",
   "address": {
@@ -1618,7 +1618,7 @@ pm.environment.set("userId", body.userId);
 Because KYC mock is async + always approved, wait 2-3 sec and inspect DB:
 
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c \
+PGPASSWORD=see .env file
 "select id,email,status from cp_users order by created_at desc limit 5;"
 ```
 
@@ -1626,7 +1626,7 @@ PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c \
 First get `providerRefId` from DB:
 
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c \
+PGPASSWORD=see .env file
 "select provider_ref_id,user_id from cp_kyc_cases order by created_at desc limit 1;"
 ```
 
@@ -1736,7 +1736,7 @@ sudo -u postgres psql -c "CREATE DATABASE auth_db OWNER postgres;" || true
 Now test DB connectivity from your shell:
 
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "SELECT 1;"
+PGPASSWORD=see .env file
 ```
 
 If this works, start app:
@@ -1763,7 +1763,7 @@ If you want, paste output of these 3 commands and I’ll pinpoint the exact bloc
 ```bash
 sudo systemctl status postgresql --no-pager
 ss -ltnp | grep 5432
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "SELECT 1;"
+PGPASSWORD=see .env file
 ```
 
 **User (2026-03-02T05:23:08.765Z):**
@@ -1805,7 +1805,7 @@ sudo -u postgres psql -c "CREATE DATABASE auth_db OWNER postgres;"
 Verify DB connection:
 
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "SELECT 1;"
+PGPASSWORD=see .env file
 ```
 
 Then start app:
@@ -2759,7 +2759,7 @@ mvn spring-boot:run
   "fullName": "Jane Doe",
   "email": "jane1@example.com",
   "phone": "+15551234567",
-  "password": "StrongPass#123",
+  "password": "see .env file",
   "dateOfBirth": "1996-08-11",
   "countryCode": "US",
   "address": {
@@ -2779,7 +2779,7 @@ pm.environment.set("userId", b.userId);
 
 4. Fetch `providerRefId` from DB
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "select user_id,provider_ref_id,status from cp_kyc_cases order by created_at desc limit 1;"
+PGPASSWORD=see .env file
 ```
 Copy `provider_ref_id` into environment variable `providerRefId`.
 
@@ -2813,7 +2813,7 @@ pm.request.headers.upsert({ key: "X-KYC-Signature", value: sig });
 
 6. Verify user activated
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "select id,email,status from cp_users order by created_at desc limit 5;"
+PGPASSWORD=see .env file
 ```
 Expect `ACTIVE`.
 
@@ -3580,7 +3580,7 @@ Implemented. Flow 1 now uses **real Stripe Customer creation** while keeping KYC
 Set env var before running app:
 
 ```bash
-export STRIPE_SECRET_KEY=REDACTED
+export STRIPE_SECRET_KEY=see .env file
 cd ~/Boot41-java-springboot/MultiBank-Transaction-Platform
 mvn spring-boot:run
 ```
@@ -3591,7 +3591,7 @@ Then `POST /v1/users/register` will create a real Stripe customer and persist re
 
 Set env var before running app:
 
-  export STRIPE_SECRET_KEY=REDACTED
+  export STRIPE_SECRET_KEY=see .env file
   cd ~/Boot41-java-springboot/MultiBank-Transaction-Platform
   mvn spring-boot:run
  how to get this stripe secret key give step by step process of how should i test this overall by seting it out properly and testing on postman
@@ -3611,7 +3611,7 @@ Set env var before running app:
 
 4. Set key in terminal
 ```bash
-export STRIPE_SECRET_KEY='REDACTED'
+export STRIPE_SECRET_KEY=see .env file
 echo $STRIPE_SECRET_KEY | cut -c1-12
 ```
 
@@ -3642,7 +3642,7 @@ mvn spring-boot:run
   "fullName": "Jane Doe",
   "email": "jane1@example.com",
   "phone": "+15551234567",
-  "password": "StrongPass#123",
+  "password": "see .env file",
   "dateOfBirth": "1996-08-11",
   "countryCode": "US",
   "address": {
@@ -3667,7 +3667,7 @@ pm.environment.set("userId", b.userId);
 
 9. Get providerRefId from DB for manual KYC callback test
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c \
+PGPASSWORD=see .env file
 "select user_id,provider_ref_id,status from cp_kyc_cases order by created_at desc limit 1;"
 ```
 - Copy `provider_ref_id` to Postman env var `providerRefId`.
@@ -3702,7 +3702,7 @@ pm.request.headers.upsert({ key: "X-KYC-Signature", value: sig });
 
 11. Validate DB state
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c \
+PGPASSWORD=see .env file
 "select id,email,status,stripe_customer_id from cp_users order by created_at desc limit 5;"
 ```
 - Expect user status `ACTIVE` and real `cus_*`.
@@ -3754,7 +3754,7 @@ app.stripe.secret-key=${STRIPE_SECRET_KEY:}
 
 Then set env var in terminal before run:
 ```bash
-export STRIPE_SECRET_KEY='REDACTED...'
+export STRIPE_SECRET_KEY=see .env file
 mvn spring-boot:run
 ```
 
@@ -3780,7 +3780,7 @@ Why not recommended:
 Better “set once, reuse always” options:
 1. Add to shell profile (`~/.bashrc` / `~/.zshrc`):
 ```bash
-export STRIPE_SECRET_KEY='REDACTED...'
+export STRIPE_SECRET_KEY=see .env file
 ```
 Then:
 ```bash
@@ -3826,7 +3826,7 @@ cd ~/Boot41-java-springboot/MultiBank-Transaction-Platform
 mvn clean
 
 # 3) Ensure Stripe key is set in SAME terminal
-export STRIPE_SECRET_KEY='REDACTED'
+export STRIPE_SECRET_KEY=see .env file
 
 # 4) Start app fresh
 mvn spring-boot:run
@@ -3860,7 +3860,7 @@ Use these 3 quick checks.
 1. Run app and watch logs live
 ```bash
 cd ~/Boot41-java-springboot/MultiBank-Transaction-Platform
-export STRIPE_SECRET_KEY='REDACTED'
+export STRIPE_SECRET_KEY=see .env file
 mvn spring-boot:run
 ```
 In another terminal:
@@ -4008,7 +4008,7 @@ This generated password is for development use only. Your security configuration
 [INFO] Finished at: 2026-03-02T16:18:55+05:30
 [INFO] ------------------------------------------------------------------------
 think41@think41-Latitude-3440:~/Boot41-java-springboot/MultiBank-Transaction-Platform$ cd ~/Boot41-java-springboot/MultiBank-Transaction-Platform
-export STRIPE_SECRET_KEY='REDACTED'
+export STRIPE_SECRET_KEY=see .env file
 mvn spring-boot:run
 [INFO] Scanning for projects...
 [INFO] 
@@ -4114,7 +4114,7 @@ curl -i -X POST http://localhost:8080/v1/users/register \
     "fullName":"Jane Doe",
     "email":"jane2@example.com",
     "phone":"+15551234568",
-    "password":"StrongPass#123",
+    "password": "see .env file",
     "dateOfBirth":"1996-08-11",
     "countryCode":"US",
     "address":{"line1":"221B Baker Street","city":"New York","state":"NY","postalCode":"10001"}
@@ -4131,7 +4131,7 @@ curl -i -X POST http://localhost:8080/v1/users/register \
 
 4. Optional DB verification
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c \
+PGPASSWORD=see .env file
 "select email,stripe_customer_id,status from cp_users order by created_at desc limit 5;"
 ```
 
@@ -4165,7 +4165,7 @@ Register request:
   "fullName": "Jane Doe",
   "email": "jane3@example.com",
   "phone": "+15551234569",
-  "password": "StrongPass#123",
+  "password": "see .env file",
   "dateOfBirth": "1996-08-11",
   "countryCode": "US",
   "address": {
@@ -4182,20 +4182,22 @@ Register request:
 Run in terminal:
 
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "SELECT COUNT(*) AS total_registered_users FROM cp_users;"
+PGPASSWORD=see .env file
 ```
 
 See latest users:
 
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "SELECT email, stripe_customer_id, status, created_at FROM cp_users ORDER BY created_at DESC LIMIT 20;"
+PGPASSWORD=see .env file
 ```
 
 See only users with Stripe customer id:
 
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "SELECT COUNT(*) AS users_with_stripe_customer FROM cp_users WHERE stripe_customer_id IS NOT NULL AND stripe_customer_id <> '';"
+PGPASSWORD=see .env file
 ```
 
 If you want, I can give you a Postman test script that auto-increments `Idempotency-Key` and email each run.
+
+
 

@@ -371,9 +371,9 @@ Use this exact **Postman test flow** for end-to-end Flow 2.
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
 export DB_USERNAME=postgres
-export DB_PASSWORD=postgres
-export STRIPE_SECRET_KEY=REDACTED
-export KYC_WEBHOOK_SECRET=dev_kyc_secret
+export DB_PASSWORD=see .env file
+export STRIPE_SECRET_KEY=see .env file
+export KYC_WEBHOOK_SECRET=see .env file
 # 32-byte base64 key (required for encrypted token refs)
 export APP_DATA_ENCRYPTION_KEY=$(openssl rand -base64 32)
 
@@ -392,7 +392,7 @@ mvn spring-boot:run
   "fullName": "Jane Doe",
   "email": "jane1@example.com",
   "phone": "+15551234567",
-  "password": "StrongPass#123",
+  "password": "see .env file",
   "dateOfBirth": "1996-08-11",
   "countryCode": "US",
   "address": {
@@ -453,7 +453,7 @@ Expect: `200 {"accepted": true}`
 ```json
 {
   "email": "jane1@example.com",
-  "password": "StrongPass#123"
+  "password": "see .env file"
 }
 ```
 Expect: `200` with `accessToken`.
@@ -608,7 +608,7 @@ Body:
   "fullName": "Flow Two QA",
   "email": "flow2.qa1@example.com",
   "phone": "+14155559991",
-  "password": "StrongPass#123",
+  "password": "see .env file",
   "dateOfBirth": "1997-07-21",
   "countryCode": "US",
   "address": {
@@ -650,7 +650,7 @@ pm.request.headers.upsert({ key: "X-KYC-Signature", value: sig });
 
 To fetch `providerRefId`:
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "
+PGPASSWORD=see .env file
 SELECT k.provider_ref_id
 FROM cp_kyc_cases k
 JOIN cp_users u ON u.id = k.user_id
@@ -665,7 +665,7 @@ Body:
 ```json
 {
   "email": "flow2.qa1@example.com",
-  "password": "StrongPass#123"
+  "password": "see .env file"
 }
 ```
 Expected: `200 OK` + `accessToken`
@@ -725,10 +725,10 @@ Expected: `422 Unprocessable Entity`
 ## Useful DB verification commands
 
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "SELECT id,email,status,stripe_customer_id FROM cp_users ORDER BY created_at DESC;"
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "SELECT id,user_id,provider_ref_id,status,risk_score FROM cp_kyc_cases ORDER BY created_at DESC;"
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "SELECT id,user_id,last4,card_brand,status,created_at FROM cp_cards ORDER BY created_at DESC;"
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "SELECT event_type,aggregate_id,created_at FROM cp_outbox_events ORDER BY created_at DESC LIMIT 20;"
+PGPASSWORD=see .env file
+PGPASSWORD=see .env file
+PGPASSWORD=see .env file
+PGPASSWORD=see .env file
 ```
 
 If you want, I can also generate a ready-to-import Postman collection JSON with these requests prewired.
@@ -762,7 +762,7 @@ echo "$STRIPE_SECRET_KEY"
 # must start with REDACTED... (not REDACTED)
 
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
-export STRIPE_SECRET_KEY=REDACTED
+export STRIPE_SECRET_KEY=see .env file
 export APP_DATA_ENCRYPTION_KEY=$(openssl rand -base64 32)
 mvn spring-boot:run
 ```
@@ -1208,9 +1208,9 @@ Use this exact sequence.
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
 
 export DB_USERNAME=postgres
-export DB_PASSWORD=postgres
-export STRIPE_SECRET_KEY=REDACTED
-export KYC_WEBHOOK_SECRET=dev_kyc_secret
+export DB_PASSWORD=see .env file
+export STRIPE_SECRET_KEY=see .env file
+export KYC_WEBHOOK_SECRET=see .env file
 export APP_DATA_ENCRYPTION_KEY=$(openssl rand -base64 32)
 
 mvn spring-boot:run
@@ -1229,7 +1229,7 @@ Body:
   "fullName": "Flow Two QA",
   "email": "flow2.qa101@example.com",
   "phone": "+14155559981",
-  "password": "StrongPass#123",
+  "password": "see .env file",
   "dateOfBirth": "1997-07-21",
   "countryCode": "US",
   "address": {
@@ -1243,7 +1243,7 @@ Body:
 
 ## 3) Get `providerRefId` from DB
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "
+PGPASSWORD=see .env file
 SELECT k.provider_ref_id, u.id AS user_id
 FROM cp_kyc_cases k
 JOIN cp_users u ON u.id = k.user_id
@@ -1287,7 +1287,7 @@ Body:
 ```json
 {
   "email": "flow2.qa101@example.com",
-  "password": "StrongPass#123"
+  "password": "see .env file"
 }
 ```
 
@@ -1330,10 +1330,10 @@ Expected: `422`.
 
 ## 9) Verify DB state
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "SELECT id,email,status FROM cp_users WHERE email='flow2.qa101@example.com';"
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "SELECT id,user_id,provider_ref_id,status FROM cp_kyc_cases ORDER BY created_at DESC LIMIT 5;"
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "SELECT id,user_id,last4,card_brand,status,created_at FROM cp_cards ORDER BY created_at DESC LIMIT 10;"
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "SELECT event_type,aggregate_id,created_at FROM cp_outbox_events ORDER BY created_at DESC LIMIT 20;"
+PGPASSWORD=see .env file
+PGPASSWORD=see .env file
+PGPASSWORD=see .env file
+PGPASSWORD=see .env file
 ```
 
 **User (2026-03-03T07:28:30.457Z):**
@@ -1641,9 +1641,9 @@ give me commands how to test it using postman
 ```bash
 cd /home/think41/Boot41-java-springboot/MultiBank-Transaction-Platform
 export DB_USERNAME=postgres
-export DB_PASSWORD=postgres
-export STRIPE_SECRET_KEY=REDACTED
-export KYC_WEBHOOK_SECRET=dev_kyc_secret
+export DB_PASSWORD=see .env file
+export STRIPE_SECRET_KEY=see .env file
+export KYC_WEBHOOK_SECRET=see .env file
 export APP_DATA_ENCRYPTION_KEY=$(openssl rand -base64 32)
 mvn spring-boot:run
 ```
@@ -1671,7 +1671,7 @@ Copy returned `id` (example `pm_xxx`).
   "fullName": "Flow Two User",
   "email": "flow2.user201@example.com",
   "phone": "+14155550199",
-  "password": "StrongPass#123",
+  "password": "see .env file",
   "dateOfBirth": "1997-07-21",
   "countryCode": "US",
   "address": {
@@ -1685,7 +1685,7 @@ Copy returned `id` (example `pm_xxx`).
 
 4) Get `providerRefId` for that user
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "
+PGPASSWORD=see .env file
 SELECT k.provider_ref_id, u.id
 FROM cp_kyc_cases k
 JOIN cp_users u ON u.id = k.user_id
@@ -1726,7 +1726,7 @@ pm.request.headers.upsert({ key: "X-KYC-Signature", value: sig });
 ```json
 {
   "email": "flow2.user201@example.com",
-  "password": "StrongPass#123"
+  "password": "see .env file"
 }
 ```
 Copy `accessToken`.
@@ -1773,10 +1773,10 @@ Expect `422`.
 
 10) DB verification
 ```bash
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "SELECT id,email,status FROM cp_users WHERE email='flow2.user201@example.com';"
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "SELECT id,user_id,provider_ref_id,status FROM cp_kyc_cases ORDER BY created_at DESC LIMIT 5;"
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "SELECT id,user_id,last4,card_brand,status,created_at FROM cp_cards ORDER BY created_at DESC LIMIT 10;"
-PGPASSWORD=postgres psql -h localhost -U postgres -d auth_db -c "SELECT event_type,aggregate_id,created_at FROM cp_outbox_events ORDER BY created_at DESC LIMIT 20;"
+PGPASSWORD=see .env file
+PGPASSWORD=see .env file
+PGPASSWORD=see .env file
+PGPASSWORD=see .env file
 ```
 
 Important: create a **new** PM in step 2 for each different user.
@@ -1811,7 +1811,7 @@ echo "$STRIPE_SECRET_KEY"
 If empty, set it:
 
 ```bash
-export STRIPE_SECRET_KEY='REDACTED'   # paste your real test secret key
+export STRIPE_SECRET_KEY=see .env file
 ```
 
 Then retry:
@@ -1901,4 +1901,6 @@ curl https://api.stripe.com/v1/payment_methods \
 ```
 
 Then use `"bin": "555555"` in your request.
+
+
 

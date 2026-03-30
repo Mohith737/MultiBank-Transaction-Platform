@@ -94,7 +94,7 @@ Success (`202 Accepted` for async authorization orchestration or `201 Created` f
     "reason": "bin_priority_rule"
   },
   "stripePaymentIntentId": "pi_xxx",
-  "clientSecret": "pi_xxx_secret_xxx"
+  "clientSecret": "see .env file"
 }
 ```
 
@@ -189,3 +189,5 @@ Suggested transaction attributes:
 - Routing rule miss/fallback behavior and error mapping
 - Stripe PaymentIntent failure mapping + state/outbox consistency
 - Ownership check: user cannot initiate with another user’s card
+
+

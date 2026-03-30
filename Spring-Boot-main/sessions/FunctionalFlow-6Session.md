@@ -462,8 +462,8 @@ Your app reads:
 
 So run app from the same shell where vars are exported:
 ```bash
-export STRIPE_SECRET_KEY=REDACTED...
-export STRIPE_WEBHOOK_SECRET=whsec_...
+export STRIPE_SECRET_KEY=see .env file
+export STRIPE_WEBHOOK_SECRET=see .env file
 mvn spring-boot:run
 ```
 
@@ -507,8 +507,8 @@ stripe listen --forward-to localhost:8080/v1/webhooks/stripe
 
 3. Export both vars in the terminal where you run Spring Boot
 ```bash
-export STRIPE_SECRET_KEY='REDACTED'
-export STRIPE_WEBHOOK_SECRET='whsec_xxx'
+export STRIPE_SECRET_KEY=see .env file
+export STRIPE_WEBHOOK_SECRET=see .env file
 ```
 
 4. Verify they are set (without printing full values)
@@ -602,11 +602,11 @@ stripe listen --forward-to localhost:8080/v1/webhooks/stripe
 - `Ready! Your webhook signing secret is whsec_...`
 4. Copy that `whsec_...` and export it:
 ```bash
-export STRIPE_WEBHOOK_SECRET='whsec_xxx'
+export STRIPE_WEBHOOK_SECRET=see .env file
 ```
 5. Also set secret API key:
 ```bash
-export STRIPE_SECRET_KEY='REDACTED'
+export STRIPE_SECRET_KEY=see .env file
 ```
 6. Verify both are set:
 ```bash
@@ -665,8 +665,8 @@ https://<id>.ngrok-free.app/v1/webhooks/stripe
 6. Create endpoint, open it, click **Reveal signing secret** (this is `whsec_...`).
 7. Export env vars:
 ```bash
-export STRIPE_SECRET_KEY='REDACTED...'
-export STRIPE_WEBHOOK_SECRET='whsec_...'
+export STRIPE_SECRET_KEY=see .env file
+export STRIPE_WEBHOOK_SECRET=see .env file
 ```
 8. Verify:
 ```bash
@@ -727,8 +727,8 @@ After creation:
 
 Then in terminal:
 ```bash
-export STRIPE_SECRET_KEY='REDACTED...'
-export STRIPE_WEBHOOK_SECRET='whsec_...'
+export STRIPE_SECRET_KEY=see .env file
+export STRIPE_WEBHOOK_SECRET=see .env file
 printenv STRIPE_SECRET_KEY | wc -c
 printenv STRIPE_WEBHOOK_SECRET | wc -c
 ```
@@ -887,7 +887,7 @@ stripe listen --forward-to localhost:8080/v1/webhooks/stripe
 
 It will print a `whsec_...` value; export it as:
 ```bash
-export STRIPE_WEBHOOK_SECRET='whsec_...'
+export STRIPE_WEBHOOK_SECRET=see .env file
 ```
 
 **User (2026-03-04T15:57:47.382Z):**
@@ -923,7 +923,7 @@ stripe listen --forward-to localhost:8080/v1/webhooks/stripe
 
 Then copy the printed `whsec_...` and set:
 ```bash
-export STRIPE_WEBHOOK_SECRET='whsec_...'
+export STRIPE_WEBHOOK_SECRET=see .env file
 ```
 
 If you want, I can now guide you through the exact final Swagger calls step-by-step while you run them.
@@ -953,8 +953,8 @@ stripe listen --forward-to localhost:8080/v1/webhooks/stripe
 ```
 2. Copy its `whsec_...` and ensure app started with:
 ```bash
-export STRIPE_SECRET_KEY='REDACTED...'
-export STRIPE_WEBHOOK_SECRET='whsec_...'
+export STRIPE_SECRET_KEY=see .env file
+export STRIPE_WEBHOOK_SECRET=see .env file
 mvn spring-boot:run
 ```
 
@@ -1641,8 +1641,8 @@ stripe listen --forward-to localhost:8080/v1/webhooks/stripe
 
 2. In a new terminal, set env + run app
 ```bash
-export STRIPE_SECRET_KEY='REDACTED...'
-export STRIPE_WEBHOOK_SECRET='whsec_...'
+export STRIPE_SECRET_KEY=see .env file
+export STRIPE_WEBHOOK_SECRET=see .env file
 cd ~/Boot41-java-springboot/MultiBank-Transaction-Platform
 mvn spring-boot:run
 ```
@@ -1841,8 +1841,8 @@ stripe listen --forward-to localhost:8080/v1/webhooks/stripe
 - Copy `whsec_...` from output.
 - In another terminal:
 ```bash
-export STRIPE_SECRET_KEY='REDACTED...'
-export STRIPE_WEBHOOK_SECRET='whsec_...'
+export STRIPE_SECRET_KEY=see .env file
+export STRIPE_WEBHOOK_SECRET=see .env file
 cd ~/Boot41-java-springboot/MultiBank-Transaction-Platform
 mvn spring-boot:run
 ```
@@ -1873,4 +1873,6 @@ But only while:
 
 So terminal loss alone is fine with `tmux`.  
 If machine reboots or process dies, forwarding stops and you must restart it.
+
+
 
